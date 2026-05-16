@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Tugas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="dashboard-body">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>📚 Task<br>Management</h2>
+
+    <a href="/dashboard">📊 Dashboard</a>
+    <a href="/tasks">📝 Tugas</a>
+    <a href="/add_tasks">➕ Tambah Tugas</a>
+    <a href="/penilaian">⭐ Penilaian</a>
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="main-content">
+
+    <div class="tasks-header">
+
+        <h1>📝 Daftar Tugas</h1>
+
+    </div>
+
+    <div class="tasks-container">
+
+        {% for task in tasks %}
+
+        <div class="task-card">
+
+    <div class="task-title-box">
+
+        <div class="task-top">
+
+            <h2>{{ task.title }}</h2>
+
+            <span class="deadline">
+                ⏰ {{ task.deadline }}
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="task-desc-box">
+
+        <p class="task-desc">
+            {{ task.description }}
+        </p>
+
+    </div>
+
+            <div class="task-actions">
+
+                <a href="/edit_task/{{ task.id }}"
+                   class="edit-btn">
+                   ✏ Edit
+                </a>
+
+                <a href="/hapus_tugas/{{ task.id }}"
+                   class="delete-btn"
+                    onclick="return confirm('Apakah yakin ingin menghapus tugas ini?')">
+                   🗑 Hapus
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

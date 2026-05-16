@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-body">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>📚 Task<br>Management</h2>
+
+    <a href="/dashboard">📊 Dashboard</a>
+    <a href="/tasks">📝 Tugas</a>
+
+    {% if session.get('role') == 'admin' %}
+
+    <a href="/add_tasks">➕ Tambah Tugas</a>
+    <a href="/penilaian">⭐ Penilaian</a>
+
+    {% endif %}
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+    <div class="topbar">
+        <h1>📊 Dashboard</h1>
+        <h2>{{ session.get('role') }}</h2>
+        <p>👋 Pantau aktivitas tugas kamu di sini.</p>
+    </div>
+
+    <!-- WELCOME -->
+
+    <div class="welcome-card">
+        <h2>👋 Selamat Datang</h2>
+        <p>Kelola tugas dan aktivitas dengan mudah.</p>
+    </div>
+
+    <!-- CARDS -->
+
+    <div class="card-container">
+
+        <div class="dashboard-card">
+            <h3>📚 Total Tugas</h3>
+            <p>{{ tasks|length }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📚 Total Pengumpulan</h3>
+            <p>{{ total_pengumpulan }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>⚡ Status Sistem</h3>
+            <p class="text-success">Aktif</p>
+        </div>
+
+       
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="task-table">
+
+        <h2>📝 Tugas Terbaru</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Judul</th>
+                <th>Deadline</th>
+            </tr>
+
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.id }}</td>
+                <td>{{ task.title }}</td>
+                <td>{{ task.deadline }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

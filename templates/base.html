@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+
+    <h2>📚 Task Management</h2>
+
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/tasks">📁 Tugas</a>
+
+    {% if session.get('role') == 'admin' %}
+
+    <a href="/add_tasks">➕ Tambah Tugas</a>
+    <a href="/penilaian">⭐ Penilaian</a>
+
+    {% endif %}
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+    <div class="content">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</body>
+</html>

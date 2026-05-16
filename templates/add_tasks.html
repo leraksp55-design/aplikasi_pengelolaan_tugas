@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Tugas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-body">
+<div class="login-card">
+
+    <h2>➕ Tambah Tugas</h2>
+
+    <form method="POST">
+
+        <input type="text"
+               name="title"
+               placeholder="Judul tugas"
+               required>
+
+        <input type="text"
+               name="description"
+               placeholder="Deskripsi">
+
+        <input type="date"
+               name="deadline"
+               required>
+
+        <button type="submit">
+            💾 Simpan
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

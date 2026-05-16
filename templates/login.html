@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-body">
+<div class="login-container">
+
+    <div class="login-card">
+        <h2>🔒 Login</h2>
+        <p>Masuk ke akun kamu</p>
+
+        <form method="POST">
+
+            <input type="email"
+                   name="email"
+                   placeholder="..."
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="..."
+                   required>
+
+            <button type="submit">
+                🚀 Login
+            </button>
+
+        </form>
+
+        <p class="register-text">
+            Belum punya akun?
+            <a href="/register">Daftar</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

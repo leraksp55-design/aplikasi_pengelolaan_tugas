@@ -1,0 +1,64 @@
+<div class="penilaian-wrapper">
+
+    <div class="penilaian-container">
+
+        <div class="penilaian-header">
+
+            <h1>⭐ Penilaian Tugas</h1>
+
+            <p>Kelola nilai dan pengumpulan tugas murid.</p>
+
+        </div>
+
+        <table class="penilaian-table">
+
+            <tr>
+                <th>Nama Murid</th>
+                <th>Tugas</th>
+                <th>File</th>
+                <th>Nilai</th>
+                <th>Aksi</th>
+            </tr>
+
+            {% for item in submissions %}
+
+            <tr>
+
+                <td>{{ item.username }}</td>
+
+                <td>{{ item.title }}</td>
+
+                <td>
+                    <a href="/static/uploads/{{ item.file }}"
+                       class="file-link">
+                       📄 Lihat File
+                    </a>
+                </td>
+
+                <td>
+
+                    <input
+                        type="number"
+                        class="nilai-input"
+                        value="{{ item.nilai or '' }}"
+                    >
+
+                </td>
+
+                <td>
+
+                    <button class="nilai-btn">
+                        Simpan
+                    </button>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
